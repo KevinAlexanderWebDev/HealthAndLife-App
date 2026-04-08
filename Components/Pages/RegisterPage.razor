@@ -1,0 +1,70 @@
+@page "/register"
+@using MudBlazor
+@using Data
+@using Services
+@using Models
+@inject Data.DataService DB
+@inject NavigationManager NM
+@inject ISnackbar Snackbar
+@inject ILoggerService LoggerService
+
+<MudContainer MaxWidth="MaxWidth.ExtraSmall" Class="mt-12">
+    <div class="main-card">
+        <MudText Typo="Typo.h4" Align="Align.Center" Color="Color.Primary" Class="mb-2">Crear Cuenta</MudText>
+        <MudText Typo="Typo.body2" Align="Align.Center" Class="mb-8">Únete a Health and Life</MudText>
+
+        <MudStack Spacing="3">
+            <MudTextField @bind-Value="newUser.Name" Label="Nombre Completo" Variant="Variant.Outlined" Margin="Margin.Dense" />
+            <MudTextField @bind-Value="newUser.UserName" Label="Nombre de Usuario" Placeholder="Crea tu Nombre de Usuario" Variant="Variant.Outlined" Margin="Margin.Dense" />
+            <MudTextField @bind-Value="newUser.Email" Label="Email" Placeholder="healthlifeuser(a)gmail.com..." InputType="InputType.Email" Variant="Variant.Outlined" Margin="Margin.Dense" />
+            <MudTextField @bind-Value="newUser.Password" Label="Contraseña" Placeholder="************" InputType="InputType.Password" Variant="Variant.Outlined" Margin="Margin.Dense" />
+            <MudTextField @bind-Value="passwordCompare" Label="Confirma tu Contraseña" Placeholder="************" InputType="InputType.Password" Variant="Variant.Outlined" Margin="Margin.Dense" />
+
+            <MudButton Variant="Variant.Filled"
+                       Color="Color.Primary"
+                       FullWidth="true"
+                       Size="Size.Large"
+                       OnClick="RegisterUser"
+                       Style="border-radius: 12px;">
+                Registrarme Ahora
+            </MudButton>
+
+            <MudButton Variant="Variant.Text"
+                       Color="Color.Secondary"
+                       FullWidth="true"
+                       OnClick="@(() => NM.NavigateTo("/"))">
+                ¿Ya tienes cuenta? Inicia Sesión
+            </MudButton>
+        </MudStack>
+    </div>
+</MudContainer>
+
+@code {
+    private User newUser = new();
+    private string passwordCompare;
+
+    private async Task RegisterUser() {
+        if (string.IsNullOrWhiteSpace(newUser.UserName) || string.IsNullOrWhiteSpace(newUser.Email) || string.IsNullOrWhiteSpace(newUser.Password) || string.IsNullOrWhiteSpace(passwordCompare)) {
+            Snackbar.Add("¡Oh No!, has olvidado rellenar algunos de los campos");
+            return;
+        }
+
+        if (passwordCompare != newUser.Password) {
+            Snackbar.Add("¡Ups!, las contraseñas no coinciden, intentalo nuevamente");
+            return;
+        }
+
+        try {
+            await DB.RegisterUserAsync(newUser);
+            LoggerService.newLog($"[NEW USER REQUEST STATUS] - Nueva cuenta creada con el usuario: {newUser.UserName}");
+            Snackbar.Add($"¡Cuenta Creada Exitosamente! Ya puedes iniciar sesión. {Severity.Success}");
+
+            await Task.Delay(1500);
+            NM.NavigateTo("/");
+        } catch (Exception ex) {
+            Console.WriteLine($"Error al registrar al Usuario: {newUser} con nombre {newUser.UserName}. Codigo de Error: {ex.ToString()}");
+            LoggerService.newLog($"[NEW USER REQUEST STATUS] - Error al registrar: {ex.Message}");
+            Snackbar.Add($"Error al registrar al Usuario: {newUser} con nombre {newUser.UserName}. Codigo de Error: {ex.ToString()}");
+        }
+    }
+}

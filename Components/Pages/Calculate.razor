@@ -1,0 +1,116 @@
+﻿@page "/calculate"
+@using HealthandLife_App.Models
+@using HealthandLife_App.Data
+@using MudBlazor
+@using Enums
+@using HealthandLife_App.Services
+@inject Services.BiometryService BM
+
+<MudContainer MaxWidth="MaxWidth.Small" Class="mt-4">
+    <MudPaper Class="pa-6 main-card">
+        <MudText Typo="Typo.h5" Color="Color.Primary" Class="mb-4">Calculadora Biometrica</MudText>
+
+        <MudGrid Spacing="2">
+            <MudItem xs="6">
+                <MudNumericField @bind-Value="weight" Label="Peso (kg)" Variant="Variant.Outlined" Margin="Margin.Dense" />
+            </MudItem>
+
+            <MudItem xs="6">
+                <MudNumericField @bind-Value="height" Label="Altura (cm)" Variant="Variant.Outlined" Margin="Margin.Dense" />
+            </MudItem>
+
+            <MudItem xs="6">
+                <MudNumericField @bind-Value="userAge" Label="Edad" Variant="Variant.Outlined" Margin="Margin.Dense" />
+            </MudItem>
+
+            <MudItem xs="12">
+                <MudSelect T="string" @bind-Value="calculeFactor" Label="Nivel de Actidad / Dias Ejercicio" Variant="Variant.Outlined" Margin="Margin.Dense">
+                    <MudSelectItem Value="@("1.2")">Poca o Nula Actividad (1.2)</MudSelectItem>
+                    <MudSelectItem Value="@("1.4")">Actividad Ligera - 1 a 2 dias x semana (1.4)</MudSelectItem>
+                    <MudSelectItem Value="@("1.6")">Normal - 2 a 3 dias x semana (1.6)</MudSelectItem>
+                    <MudSelectItem Value="@("1.8")"> Ejercicio Intenso - 3 a 5 dias x semana (1.8)</MudSelectItem>
+                    <MudSelectItem Value="@("2.0")">Trabajo fisico +5 dias x semana (2.0)</MudSelectItem>
+                </MudSelect>
+            </MudItem>
+
+            <MudItem xs="12">
+                <MudSelect T="bool" @bind-Value="isMale" Label="Género" Variant="Variant.Outlined" Margin="Margin.Dense">
+                    <MudSelectItem Value="true">Hombre</MudSelectItem>
+                    <MudSelectItem Value="false">Mujer</MudSelectItem>
+                </MudSelect>
+            </MudItem>
+        </MudGrid>
+
+        <MudExpansionPanels Class="mt-4">
+            <MudExpansionPanel Text="Para un cálculo más preciso (pliegues)..." MaxHeight="500">
+                <TitleContent>
+                    <MudText Color="Color.Secondary"><b>Para un cálculo más preciso (pliegues)...</b></MudText>
+                </TitleContent>
+
+                <ChildContent>
+                    <MudAlert Severity="Severity.Info" Class="mb-3">
+                        @(isMale ? "Mide tu: Pecho, Abdomen y Muslo (cm)" : "Mide tu: Tríceps, Suprailiaco y Muslo (cm)")
+                    </MudAlert>
+                    <MudNumericField T="int" @bind-Field="p1" Label="Pliegue 1(mm)" Variant="Variant.Text" />
+                    <MudNumericField T="int" @bind-Field="p2" Label="Pliegue 2(mm)" Variant="Variant.Text" />
+                    <MudNumericField T="int" @bind-Field="p3" Label="Pliegue 3(mm)" Variant="Variant.Text" />
+                    <MudButton onclick="AdvanceFatCalcule" Variant="Variant.Outlined" Color="Color.Secondary" FullWidth="true" Class="mt-2">
+                        Aplicar Pliegues
+                    </MudButton>
+                </ChildContent>
+            </MudExpansionPanel>
+        </MudExpansionPanels>
+
+        @if (CurrentBMR > 0)
+        {
+            <MudDivider Class="my-5" />
+            <MudAlert Severity="Severity.Info" Variant="Variant.Filled" Elevation="2" Class="rounded-1">
+                BMR: <p>@CurrentBMR.ToString("N0") kcal</p>
+            </MudAlert>
+
+            <MudText Typo="Typo.subtitle1" Class="mt-4 mb-2">Objetivo en Mente</MudText>
+            <MudToggleGroup T="PhysicGoal" @bind-Value="selectedGoal" Color="Color.Secondary" Outlined="true" Delimiters="true">
+                <MudToggleItem Value="PhysicGoal.Deficit">Déficit Calórico</MudToggleItem>
+                <MudToggleItem Value="PhysicGoal.Mantenimiento">Mantenimiento Calórico</MudToggleItem>
+                <MudToggleItem Value="PhysicGoal.Superavit">Superávit Calórico</MudToggleItem>
+            </MudToggleGroup>
+
+            <div class="mt-4 pa-4 rounded-1" style="background-color: var(--bg-surface); border: 1px dashed var(--secondary-color)">
+                <MudText Typo="Typo.body2">Calorías Diarias Recomendadas:</MudText>
+                <MudText Typo="Typo.h4" Color="Color.Secondary">@FinalCalories.ToString("N0") kcal</MudText>
+            </div> 
+        }
+
+        <MudButton Variant="Variant.Filled" Color="Color.Primary" FullWidth="true" Class="mt-6">   <!-- Falta agregar OnClick="SaveRegister"-->
+            Guardar Resultados
+        </MudButton>
+    </MudPaper>
+</MudContainer>
+
+@code {
+    private UserLog userModel = new();
+    private double weight, height;
+    private double p1, p2, p3;
+    private int userAge;
+    private string calculeFactor;
+    private bool isMale = true;
+    private PhysicGoal selectedGoal = PhysicGoal.Mantenimiento;
+    private double calculeFat;
+
+    //Propiedades calculadas
+    private double CurrentBMR => BM.CalculateBMR(weight, height, userAge, isMale);  //--> Manda parametros para calcular BMR
+    private double Mainteinance => BM.CalculateMainteinceKcal(CurrentBMR);          //--> Parametros para Kcal de Mantenimiento
+    private double KcalForFactor => BM.CalculeKcalForActivity(calculeFactor, CurrentBMR);//Calcula las kcal de acuerdo al factor de Actividad 
+    private double FinalCalories => BM.FinalsKcalCalculate(KcalForFactor, selectedGoal);// Parametros para calcular las calorias finales                                         
+
+    //Calculo de Porcentaje Graso
+    private void AdvanceFatCalcule()
+    {
+        calculeFat = BM.FatFouldCalculate(p1, p2, p3, userAge, isMale);
+    }
+
+    private async Task RegisterSave()
+    {
+        /*...*/
+    }
+}

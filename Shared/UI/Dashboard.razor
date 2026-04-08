@@ -1,0 +1,39 @@
+﻿@page "/dashboard"
+@inject Services.BiometryService BiometryService;
+@using MudBlazor;
+
+<MudContainer MaxWidth="MaxWidth.Medium" Class="mt-4">
+    <MudText Typo="Typo.h4" Style="color: var(--primary-color)">Mi Progreso</MudText>
+
+    <MudGrid Class="mt-2">
+        <!-- Card de BMR -->
+        <MudItem xs="12" sm="6">
+            <div class="main-card">
+                <MudText Typo="Typo.subtitle1">Categorias Base (BMR)</MudText>
+                <MudText Typo="Typo.h3">@bmrResult kcal</MudText>
+            </div>
+        </MudItem>
+
+        <!-- Formulario de Entrada -->
+        <MudItem xs="12">
+            <MudPaper Elevation="0" Class="pa-4">
+                <MudNumericField @bind-Value="weight" Label="Peso (kg)" Variant="Variant.Outlined" />
+                <MudButton Variant="Variant.Filled"
+                    Color="Color.Primary" 
+                    OnClick="Calculate"
+                    Class="mt-4"
+                    Style="background-color: var(--secondary-color)">
+                    Calcular Ahora
+                </MudButton>
+            </MudPaper>
+        </MudItem>
+    </MudGrid>
+</MudContainer>
+
+
+@code {
+    private double weight;
+    private double bmrResult;
+
+    void Calculate() => bmrResult = BiometryService.CalculateBMR(weight, 175, 30, true);
+}

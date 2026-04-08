@@ -1,0 +1,27 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36310.24
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HealthandLife-App", "HealthandLife-App.csproj", "{B0CCDC4F-EE85-46C8-9287-9BA19E0E3B98}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{B0CCDC4F-EE85-46C8-9287-9BA19E0E3B98}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B0CCDC4F-EE85-46C8-9287-9BA19E0E3B98}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B0CCDC4F-EE85-46C8-9287-9BA19E0E3B98}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
+		{B0CCDC4F-EE85-46C8-9287-9BA19E0E3B98}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B0CCDC4F-EE85-46C8-9287-9BA19E0E3B98}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B0CCDC4F-EE85-46C8-9287-9BA19E0E3B98}.Release|Any CPU.Deploy.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {725FFB72-7CD8-41E8-9A2E-582139CDB975}
+	EndGlobalSection
+EndGlobal

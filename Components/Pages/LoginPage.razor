@@ -1,0 +1,46 @@
+﻿@page "/"
+@using MudBlazor
+@inject Data.DataService DB
+@inject Services.AuthService AuthService
+@inject NavigationManager NavigationManager
+@inject ISnackbar Snackbar
+
+<MudContainer MaxWidth="MaxWidth.ExtraSmall" Class="mt-16">
+    <div class="main-card">
+        <MudText Typo="Typo.h4" Align="Align.Center" Class="mb-6">Health and Life - APP</MudText>
+
+        <MudTextField T="string" @bind-Value="userName" Label="Usuario" Variant="Variant.Outlined" Class="mb-4" />
+        @*  <MudTextField T="string" @bind-Value="userEmail" Label="Email" Variant="Variant.Outlined" Class="mb-4" /> *@
+        <MudTextField T="string" @bind-Value="password" Label="Contraseña" InputType="InputType.Password" Variant="Variant.Outlined" />
+
+        <MudButton Variant="Variant.Filled" Color="Color.Primary" FullWidth="true"
+                   Size="Size.Large" OnClick="HandleLogin" Class="mt-6">
+            Entrar
+        </MudButton>
+
+        <MudButton Variant="Variant.Text" Color="Color.Secondary" FullWidth="true" OnClick="@(() => NavigationManager.NavigateTo("/register"))" Class="mt-2">
+            ¿No tienes una cuenta? Regístrate Ahora
+        </MudButton>
+    </div>
+</MudContainer>
+@code {
+    private string userName;
+    private string password;
+
+    private async Task HandleLogin() {
+        if (string.IsNullOrWhiteSpace(userName) || string.IsNullOrEmpty(password)) {
+            Snackbar.Add("¡Oh No!, has olvidado rellenar algunos de los campos");
+            return;
+        }
+
+        var user = await DB.LoginUserAsync(userName, password);
+
+        if (user != null) {
+            AuthService.Login(user);
+            Snackbar.Add($"Hola de Nuevo {user.Name}", Severity.Success);
+            NavigationManager.NavigateTo("/calculate");
+        } else {
+            Snackbar.Add($"Error, el usuario {user.Name} no existe", Severity.Error);
+        }
+    }
+}

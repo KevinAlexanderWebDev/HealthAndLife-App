@@ -1,0 +1,39 @@
+﻿@page "/history"
+@using HealthandLife_App.Models;
+@using HealthandLife_App.Services;
+@using MudBlazor;
+@inject Data.DataService DataService;
+
+<MudContainer MaxWidth="MaxWidth.Small" Class="mt-8">
+    <MudText Typo="Typo.h5" Class="mb-4" Style="color: var(--primary-color)">Historial de Monitoreo</MudText>
+
+    @if (logs == null)
+    {
+        <MudProgressCircular Color="Color.Primary" Indeterminate="true" />
+    } else
+    {
+        @foreach (var log in logs)
+        {
+            <div class="main-card mb-3" >
+                <MudStack Row="true" Justify="Justify.SpaceBetween">
+                    <div>
+                        <MudText Typo="Typo.caption">@log.Date.ToShortDateString()</MudText>
+                        <MudText Typo="Typo.h6">@log.Weight kg</MudText>
+                    </div>
+
+                    <MudChip T="String" Color="Color.Secondary" Size="Size.Small">@log.BMR.ToString("N0") kcal</MudChip>
+                </MudStack>
+            </div>
+        }
+    }
+</MudContainer>
+
+
+@code {
+    private List<UserLog> logs;
+
+    protected override async Task OnInitializedAsync() 
+    {
+        // logs = await DataService.GetLogsAsync();
+    }
+}

@@ -1,0 +1,58 @@
+﻿@inherits LayoutComponentBase
+@inject Services.AuthService AuthService
+@using MudBlazor
+
+ @* Los siguientes son los motores que ayudan a C# cargar MudBlazor *@
+
+@* Required *@
+<MudThemeProvider />
+<MudPopoverProvider />
+
+@* Needed for dialogs *@
+<MudDialogProvider />
+
+@* Needed for snackbars *@
+<MudSnackbarProvider />
+
+@* <MudBreakpointProvider />
+
+<MudRTLProvider /> *@
+
+ <MudLayout> @* Envolver el contenido en un MudLayout ayuda con el scroll y overlags *@ 
+    <div class="page">
+        <div class="sidebar">
+            <NavMenu />
+        </div>
+
+        <main>
+            <article class="content px-4">
+                @Body
+            </article>
+        </main>
+
+        @if (AuthService.IsAutheticated) {
+            <nav class="bottom-nav">
+                <NavLink class="nav-link" href="calculate">
+                    <img src="images/calculadora_de_calorias.png" style="width: 24px;" />
+                    <span class="bi bi-list-nested-nav-menu" aria-hidden="true"></span> Calculadora
+                </NavLink>
+                <NavLink class="nav-link" href="history">
+                    <img src="images/registro_calorias.png" style="width: 24px;" />
+                    <span class="bi bi-list-nested-nav-menu" aria-hidden="true"></span> Historial
+                </NavLink>
+                <NavLink class="nav-link" href="foodsRecord">
+                    <img src="images/metricas_de_rendimiento.png" style="width: 24px;" />
+                    <span>Registro</span>
+                </NavLink>
+                <NavLink class="nav-link" href="dashboard" Match="NavLinkMatch.All">
+                    <img src="images/usuario.png" style="width: 24px;" />
+                    <span>Mi Perfil</span>
+                </NavLink>
+                <NavLink class="nav-link" href="acercade">
+                    <img src="images/informacion.png" style="width: 24px;" />
+                    <span>Info</span>
+                </NavLink>
+            </nav>
+        }
+    </div>
+ </MudLayout>
