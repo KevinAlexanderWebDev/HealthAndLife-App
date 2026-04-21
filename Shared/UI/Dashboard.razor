@@ -1,39 +1,100 @@
-﻿@page "/dashboard"
-@inject Services.BiometryService BiometryService;
-@using MudBlazor;
+@page "/dashboard"
+@namespace HealthandLife_App.Shared.UI
+@using MudBlazor
+@using HealthandLife_App.Enums
 
 <MudContainer MaxWidth="MaxWidth.Medium" Class="mt-4">
-    <MudText Typo="Typo.h4" Style="color: var(--primary-color)">Mi Progreso</MudText>
+    <MudText Typo="Typo.h4" Style="color: var(--primary-color)">Hola, @(AuthService.CurrentUser?.Name ?? "Usuario")</MudText>
+    <MudText Typo="Typo.subtitle1" Class="mb-4">Este es tu resumen diario</MudText>
+    <MudToggleGroup T="PhysicGoal"
+                    Value="SelectedGoal"
+                    ValueChanged="OnGoalChanged"
+                    Color="Color.Secondary"
+                    Outlined="true"
+                    Delimiters="true"
+                    Class="mb-4">
+        <MudToggleItem Value="PhysicGoal.Deficit">Déficit</MudToggleItem>
+        <MudToggleItem Value="PhysicGoal.Mantenimiento">Mantenimiento</MudToggleItem>
+        <MudToggleItem Value="PhysicGoal.Superavit">Superávit</MudToggleItem>
+    </MudToggleGroup>
 
-    <MudGrid Class="mt-2">
-        <!-- Card de BMR -->
+    <MudGrid>
+        <!-- Tarjeta Izquierda: Gráfica de Anillo BMR/Macros -->
         <MudItem xs="12" sm="6">
-            <div class="main-card">
-                <MudText Typo="Typo.subtitle1">Categorias Base (BMR)</MudText>
-                <MudText Typo="Typo.h3">@bmrResult kcal</MudText>
-            </div>
+            <MudPaper Elevation="2" Class="pa-4 main-card text-center">
+                <MudText Typo="Typo.h6">Consumo Diario Estimado (Kcal)</MudText>
+                @if (chartData != null && chartData.Length > 0)
+                {
+                    <MudChart ChartType="ChartType.Donut" 
+                              ChartSeries="@donutSeries"
+                              ChartLabels="@chartLabels"
+                              T="double"
+                              Width="100%" Height="250px" />
+                    <MudText Typo="Typo.h5" Color="Color.Secondary" Class="mt-2">@TotalKcal.ToString("N0") Kcal</MudText>
+                }
+                else
+                {
+                    <MudText Typo="Typo.body2" Class="mt-4">Aún no hay cálculos guardados.</MudText>
+                }
+
+                @if (TotalKcal > 0)
+                {
+                    <MudPaper Elevation="0" Class="pa-3 my-4" Style="background: rgba(10, 209, 128, 0.1); border-radius: 10px;">
+                        <MudText Typo="Typo.body2" Color="Color.Primary" Style="font-weight: bold;">Resumen Exprés de Hoy:</MudText>
+                        <MudText Typo="Typo.h6">@TodayConsumedKcal.ToString("N0") kcal / @TotalKcal.ToString("N0") kcal</MudText>
+                        <MudProgressLinear Color="Color.Success" Value="@((TodayConsumedKcal / TotalKcal) * 100)" Class="mt-2" />
+
+                        <MudText Typo="Typo.body2" Color="Color.Secondary" Style="font-weight: bold;">Proteínas Cubiertas:</MudText>
+                        <MudText Typo="Typo.h6">@TodayConsumedPtr.ToString("N0") kcal / @TotalPtr.ToString("N0") kcal</MudText>
+                        <MudProgressLinear Color="Color.Success" Value="@((TodayConsumedPtr / TotalPtr) * 100)" Class="mt-2" />
+
+                        <MudText Typo="Typo.body2" Color="Color.Tertiary" Style="font-weight: bold;">Carbohidratos Cubiertos:</MudText>
+                        <MudText Typo="Typo.h6">@TodayConsumedCar.ToString("N0") kcal / @TotalCar.ToString("N0") kcal</MudText>
+                        <MudProgressLinear Color="Color.Success" Value="@((TodayConsumedCar / TotalCar) * 100)" Class="mt-2" />
+
+                        <MudText Typo="Typo.body2" Color="Color.Default" Style="font-weight: bold;">Grasas Cubiertas:</MudText>
+                        <MudText Typo="Typo.h6">@TodayConsumedFat.ToString("N0") kcal / @TotalFat.ToString("N0") kcal</MudText>
+                        <MudProgressLinear Color="Color.Success" Value="@((TodayConsumedFat / TotalFat) * 100)" Class="mt-2" />
+                    </MudPaper>
+                }
+
+                <MudDivider Class="my-4" />
+                <MudText Typo="Typo.h6">Progreso semanal por objetivo</MudText>
+                <MudChart ChartType="ChartType.Line"
+                          ChartSeries="@weeklySeries"
+                          ChartLabels="@weeklyLabels"
+                          Width="100%"
+                          T="double"
+                          Height="260px" />
+            </MudPaper>
         </MudItem>
 
-        <!-- Formulario de Entrada -->
-        <MudItem xs="12">
-            <MudPaper Elevation="0" Class="pa-4">
-                <MudNumericField @bind-Value="weight" Label="Peso (kg)" Variant="Variant.Outlined" />
-                <MudButton Variant="Variant.Filled"
-                    Color="Color.Primary" 
-                    OnClick="Calculate"
-                    Class="mt-4"
-                    Style="background-color: var(--secondary-color)">
-                    Calcular Ahora
+        <!-- Tarjeta Derecha: Módulo de Emociones (Diferenciador Analítico) -->
+        <MudItem xs="12" sm="6">
+            <MudPaper Elevation="2" Class="pa-4 main-card text-center mb-4">
+                <MudText Typo="Typo.h6" Class="mb-2"">Hidratación (Agua)</MudText>
+                <MudText Typo="Typo.h4" Color="Color.Info" Class="mb-4">@(CurrentLog?.WaterGlasses ?? 0)/8</MudText>
+
+                <MudButton Variant="Variant.Filled" Color="Color.Info" OnClick="AddWater" Disabled="CurrentLog == null">
+                    Agregar Vaso
                 </MudButton>
+            </MudPaper>
+
+            <MudPaper Elevation="2" Class="pa-4 main-card text-center">
+                <MudText Typo="Typo.h6" Class="mb-2">¿Cómo te sientes hoy?</MudText>
+                <MudText Typo="Typo.body2" Class="mb-4">Identificar tus emociones ayuda a prevenir atracones o comidas "Trampa"</MudText>
+                
+                <MudStack Row="true" Justify="Justify.SpaceEvenly" AlignItems="AlignItems.Center">
+                    <MudIconButton Icon="@Icons.Material.Filled.SentimentVerySatisfied" Color="@(CurrentLog?.EmotionState == Emotion.Happy ? Color.Success : Color.Default)" 
+                    OnClick="@(() => SetEmotion(Emotion.Happy))" Size="Size.Large" Disabled="CurrentLog == null"/>
+
+                    <MudIconButton Icon="@Icons.Material.Filled.SentimentNeutral" Color="@(CurrentLog?.EmotionState == Emotion.Neutral ? Color.Warning : Color.Default)" Size="Size.Large"
+                    OnClick="@(() => SetEmotion(Emotion.Neutral))" Disabled="CurrentLog == null"/>
+
+                    <MudIconButton Icon="@Icons.Material.Filled.SentimentVeryDissatisfied" Color="@(CurrentLog?.EmotionState == Emotion.Sad ? Color.Error : Color.Default)" Size="Size.Large"
+                    OnClick="@(() => SetEmotion(Emotion.Sad))" Disabled="CurrentLog == null"/>
+                </MudStack>
             </MudPaper>
         </MudItem>
     </MudGrid>
 </MudContainer>
-
-
-@code {
-    private double weight;
-    private double bmrResult;
-
-    void Calculate() => bmrResult = BiometryService.CalculateBMR(weight, 175, 30, true);
-}

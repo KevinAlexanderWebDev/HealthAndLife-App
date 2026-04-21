@@ -21,8 +21,16 @@
       "PackagePath": "staticwebassets\\favicon.png"
     },
     {
+      "Id": "C:\\Users\\TI-MTY-337\\Downloads\\HealthandLife-App\\wwwroot\\images\\ajustamiento.png",
+      "PackagePath": "staticwebassets\\images\\ajustamiento.png"
+    },
+    {
       "Id": "C:\\Users\\TI-MTY-337\\Downloads\\HealthandLife-App\\wwwroot\\images\\calculadora_de_calorias.png",
       "PackagePath": "staticwebassets\\images\\calculadora_de_calorias.png"
+    },
+    {
+      "Id": "C:\\Users\\TI-MTY-337\\Downloads\\HealthandLife-App\\wwwroot\\images\\hogar.png",
+      "PackagePath": "staticwebassets\\images\\hogar.png"
     },
     {
       "Id": "C:\\Users\\TI-MTY-337\\Downloads\\HealthandLife-App\\wwwroot\\images\\informacion.png",

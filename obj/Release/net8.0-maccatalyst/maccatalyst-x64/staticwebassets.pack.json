@@ -1,0 +1,81 @@
+{
+  "Files": [
+    {
+      "Id": "C:\\Users\\TI-MTY-337\\Downloads\\HealthandLife-App\\obj\\Release\\net8.0-maccatalyst\\maccatalyst-x64\\scopedcss\\bundle\\HealthandLife-App.styles.css",
+      "PackagePath": "staticwebassets\\HealthandLife-App.styles.css"
+    },
+    {
+      "Id": "C:\\Users\\TI-MTY-337\\Downloads\\HealthandLife-App\\wwwroot\\css\\app.css",
+      "PackagePath": "staticwebassets\\css\\app.css"
+    },
+    {
+      "Id": "C:\\Users\\TI-MTY-337\\Downloads\\HealthandLife-App\\wwwroot\\css\\bootstrap\\bootstrap.min.css",
+      "PackagePath": "staticwebassets\\css\\bootstrap\\bootstrap.min.css"
+    },
+    {
+      "Id": "C:\\Users\\TI-MTY-337\\Downloads\\HealthandLife-App\\wwwroot\\css\\bootstrap\\bootstrap.min.css.map",
+      "PackagePath": "staticwebassets\\css\\bootstrap\\bootstrap.min.css.map"
+    },
+    {
+      "Id": "C:\\Users\\TI-MTY-337\\Downloads\\HealthandLife-App\\wwwroot\\favicon.png",
+      "PackagePath": "staticwebassets\\favicon.png"
+    },
+    {
+      "Id": "C:\\Users\\TI-MTY-337\\Downloads\\HealthandLife-App\\wwwroot\\images\\ajustamiento.png",
+      "PackagePath": "staticwebassets\\images\\ajustamiento.png"
+    },
+    {
+      "Id": "C:\\Users\\TI-MTY-337\\Downloads\\HealthandLife-App\\wwwroot\\images\\calculadora_de_calorias.png",
+      "PackagePath": "staticwebassets\\images\\calculadora_de_calorias.png"
+    },
+    {
+      "Id": "C:\\Users\\TI-MTY-337\\Downloads\\HealthandLife-App\\wwwroot\\images\\hogar.png",
+      "PackagePath": "staticwebassets\\images\\hogar.png"
+    },
+    {
+      "Id": "C:\\Users\\TI-MTY-337\\Downloads\\HealthandLife-App\\wwwroot\\images\\informacion.png",
+      "PackagePath": "staticwebassets\\images\\informacion.png"
+    },
+    {
+      "Id": "C:\\Users\\TI-MTY-337\\Downloads\\HealthandLife-App\\wwwroot\\images\\metricas_de_rendimiento.png",
+      "PackagePath": "staticwebassets\\images\\metricas_de_rendimiento.png"
+    },
+    {
+      "Id": "C:\\Users\\TI-MTY-337\\Downloads\\HealthandLife-App\\wwwroot\\images\\registro_calorias.png",
+      "PackagePath": "staticwebassets\\images\\registro_calorias.png"
+    },
+    {
+      "Id": "C:\\Users\\TI-MTY-337\\Downloads\\HealthandLife-App\\wwwroot\\images\\seguro.png",
+      "PackagePath": "staticwebassets\\images\\seguro.png"
+    },
+    {
+      "Id": "C:\\Users\\TI-MTY-337\\Downloads\\HealthandLife-App\\wwwroot\\images\\usuario.png",
+      "PackagePath": "staticwebassets\\images\\usuario.png"
+    },
+    {
+      "Id": "C:\\Users\\TI-MTY-337\\Downloads\\HealthandLife-App\\wwwroot\\index.html",
+      "PackagePath": "staticwebassets\\index.html"
+    },
+    {
+      "Id": "obj\\Release\\net8.0-maccatalyst\\maccatalyst-x64\\staticwebassets\\msbuild.HealthandLife-App.Microsoft.AspNetCore.StaticWebAssetEndpoints.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssetEndpoints.props"
+    },
+    {
+      "Id": "obj\\Release\\net8.0-maccatalyst\\maccatalyst-x64\\staticwebassets\\msbuild.HealthandLife-App.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    },
+    {
+      "Id": "obj\\Release\\net8.0-maccatalyst\\maccatalyst-x64\\staticwebassets\\msbuild.build.HealthandLife-App.props",
+      "PackagePath": "build\\HealthandLife-App.props"
+    },
+    {
+      "Id": "obj\\Release\\net8.0-maccatalyst\\maccatalyst-x64\\staticwebassets\\msbuild.buildMultiTargeting.HealthandLife-App.props",
+      "PackagePath": "buildMultiTargeting\\HealthandLife-App.props"
+    },
+    {
+      "Id": "obj\\Release\\net8.0-maccatalyst\\maccatalyst-x64\\staticwebassets\\msbuild.buildTransitive.HealthandLife-App.props",
+      "PackagePath": "buildTransitive\\HealthandLife-App.props"
+    }
+  ],
+  "ElementsToRemove": []
+}

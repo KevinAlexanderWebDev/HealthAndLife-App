@@ -1,5 +1,116 @@
-ï»¿@page "/foodsRecord"
+@page "/foodsRecord"
+@using MudBlazor
+@using Models
+@inject NavigationManager NM
 
-@code {
+<MudContainer MaxWidth="MaxWidth.ExtraLarge" Class="w-100">
+    <MudText Typo="Typo.h5" Class="mb-4 font-weight-bold" Color="Color.Primary">Diario de Alimentos</MudText>
 
-}
+    <!-- Barra de Kcal -->
+    <MudPaper Class="pa-4 mb-4 main-card">
+        <MudText Typo="Typo.subtitle1">Kcal Consumidas: @ConsumedKcal.ToString("N0") / @TargetKcal.ToString("N0") kcal</MudText>
+        <MudProgressLinear Color="Color.Secondary" Value="@((ConsumedKcal / (TargetKcal == 0 ? 1 : TargetKcal)) * 100)" Class="my-2" />
+    </MudPaper>
+
+    <MudPaper Class="pa-4 main-card mb-4" Elevation="0">
+        <MudStack Row="true" Justify="Justify.SpaceBetween" AlignItems="AlignItems.Center">
+            <div>
+                <MudText Typo="Typo.h6">@ConsumedKcal.ToString("N0") / @TargetKcal.ToString("N0") kcal</MudText>
+                <MudText Typo="Typo.caption">Consumidas / Objetivo</MudText>
+            </div>
+            <MudProgressCircular Value="@ProgressPercent" Color="Color.Primary" Size="Size.Large" Striped="true" />
+        </MudStack>
+
+        <MudDivider Class="my-3" />
+
+        <!-- Grid de Macronutrientes Totales en Gramos -->
+        <MudGrid>
+            <MudItem xs="4" Class="text-center">
+                <MudText Typo="Typo.caption" Color="Color.Primary" Style="font-weight: bold;">Protes Totales</MudText>
+                <MudText Typo="Typo.body2">@ProtsGoal.ToString("N0") g</MudText>
+            </MudItem>
+
+            <MudItem xs="4" Class="text-center">
+                <MudText Typo="Typo.caption" Color="Color.Secondary" Style="font-weight: bold;">Carbos Totales</MudText>
+                <MudText Typo="Typo.body2">@CarbsGoal.ToString("N0") g</MudText>
+            </MudItem>
+
+            <MudItem xs="4" Class="text-center">
+                <MudText Typo="Typo.caption" Color="Color.Tertiary" Style="font-weight: bold;">Grasas Totales</MudText>
+                <MudText Typo="Typo.body2">@FatsGoal.ToString("N0")  g</MudText>
+            </MudItem>
+        </MudGrid>
+
+        <!-- Grid de Macronutrientes por Consumo -->
+        <MudGrid>
+            <MudItem xs="4" Class="text-center">
+                <MudText Typo="Typo.caption" Color="Color.Info" Style="font-weight: bold;">Protes Restantes</MudText>
+                <MudText Typo="Typo.body2">@ProtsGoal.ToString("N0") / @ProtsLeft.ToString("N0") g</MudText>
+            </MudItem>
+               
+            <MudItem xs="4" Class="text-center">
+                <MudText Typo="Typo.caption" Color="Color.Warning" Style="font-weight: bold;">Carbos Restantes</MudText>
+                <MudText Typo="Typo.body2">@CarbsGoal.ToString("N0") / @CarbosLeft.ToString("N0") g</MudText>
+            </MudItem>
+
+            <MudItem xs="4" Class="text-center">
+                <MudText Typo="Typo.caption" Color="Color.Error" Style="font-weight: bold;">Grasas Restantes</MudText>
+                <MudText Typo="Typo.body2">@FatsGoal.ToString("N0") / @FatLeft.ToString("N0") g</MudText>
+            </MudItem>
+        </MudGrid>
+    </MudPaper>
+
+    <MudButton Variant="Variant.Filled" Color="Color.Secondary" FullWidth="true" Class="mb-4 rounded-pill" StartIcon="@Icons.Material.Filled.Add" OnClick='() => NM.NavigateTo("/foodsSearch")'>
+        Agregar Comida
+    </MudButton>
+
+    <MudText Typo="Typo.subtitle1" Class="mb-2">Consumo de hoy:</MudText>
+    @if (DailyFoods != null && DailyFoods.Any())
+    {
+        @foreach (var food in DailyFoods)
+        {
+            <MudCard Class="main-card mb-2" Elevation="0">
+                <MudStack Row="true" Justify="Justify.SpaceBetween" AlignItems="AlignItems.Center">
+                    <div>
+                        <MudText Typo="Typo.body1" Style="font-weight: bold;">@food.ProductName</MudText>
+                        <MudText Typo="Typo.caption">Total: @food.Kcal.ToString("N0") kcal</MudText>
+                        <MudText Typo="Typo.body2">Protes: @food.Proteins.ToString("N0") g</MudText>
+                        <MudText Typo="Typo.body2">Carbos: @food.Carbs.ToString("N0") g</MudText>
+                        <MudText Typo="Typo.body2">Grasas: @food.Fat.ToString("N0") g</MudText>
+                    </div>
+                </MudStack>
+            </MudCard>
+        }
+    } else
+    {
+        <MudText Typo="Typo.body2" Class="text-muted">No tienes alimentos registrados el día de hoy, prueba agregando uno.</MudText>
+    }
+
+   @*  <!-- Barra de Busqueda -->
+    <MudTextField @bind-Value="SearchBarcode" Label="Código de Barras (Ej. 737628064502)" Variant="Variant.Outlined" Adornment="Adornment.End"
+    AdornmentIcon="@Icons.Material.Filled.Search" OnAdornmentClick="SearchProduct" />
+
+    @if (IsLoading)
+    {
+        <MudProgressCircular Color="Color.Primary" Indeterminate="true" Class="mt-4" />
+    }
+
+    @if (SearchedProduct != null)
+    {
+        <MudCard Class="mt-4 main-card">
+            <MudCardContent>
+                <MudText Typo="Typo.h6">@SearchedProduct.Product?.ProductName</MudText>
+                <MudText Typo="Typo.body2">Energía (100g): @SearchedProduct.Product?.Nutrients?.EnergyKcal kcal</MudText>
+                <MudText Typo="Typo.body2" Color="Color.Primary">Protes: @SearchedProduct.Product?.Nutrients?.Proteins g</MudText>
+                <MudText Typo="Typo.body2" Color="Color.Warning">Carbos: : @SearchedProduct.Product?.Nutrients?.Carbohidrates g</MudText>
+                <MudText Typo="Typo.body2" Color="Color.Error">Grasa: @SearchedProduct.Product?.Nutrients?.Fat g</MudText>
+            </MudCardContent>
+
+            <MudCardActions>
+                <MudButton Variant="Variant.Filled" Color="Color.Success" OnClick="AddFoodToDiet">Agregar</MudButton>
+            </MudCardActions>
+        </MudCard>
+    } *@
+</MudContainer>
+
+

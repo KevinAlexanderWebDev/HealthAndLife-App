@@ -52,6 +52,30 @@
     <AppxPackagedFile Include="C:\Users\TI-MTY-337\Downloads\HealthandLife-App\wwwroot\favicon.png">
       <PackagePath>wwwroot\favicon.png</PackagePath>
     </AppxPackagedFile>
+    <AppxPackagedFile Include="C:\Users\TI-MTY-337\Downloads\HealthandLife-App\wwwroot\images\ajustamiento.png">
+      <PackagePath>wwwroot\images\ajustamiento.png</PackagePath>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="C:\Users\TI-MTY-337\Downloads\HealthandLife-App\wwwroot\images\calculadora_de_calorias.png">
+      <PackagePath>wwwroot\images\calculadora_de_calorias.png</PackagePath>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="C:\Users\TI-MTY-337\Downloads\HealthandLife-App\wwwroot\images\hogar.png">
+      <PackagePath>wwwroot\images\hogar.png</PackagePath>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="C:\Users\TI-MTY-337\Downloads\HealthandLife-App\wwwroot\images\informacion.png">
+      <PackagePath>wwwroot\images\informacion.png</PackagePath>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="C:\Users\TI-MTY-337\Downloads\HealthandLife-App\wwwroot\images\metricas_de_rendimiento.png">
+      <PackagePath>wwwroot\images\metricas_de_rendimiento.png</PackagePath>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="C:\Users\TI-MTY-337\Downloads\HealthandLife-App\wwwroot\images\registro_calorias.png">
+      <PackagePath>wwwroot\images\registro_calorias.png</PackagePath>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="C:\Users\TI-MTY-337\Downloads\HealthandLife-App\wwwroot\images\seguro.png">
+      <PackagePath>wwwroot\images\seguro.png</PackagePath>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="C:\Users\TI-MTY-337\Downloads\HealthandLife-App\wwwroot\images\usuario.png">
+      <PackagePath>wwwroot\images\usuario.png</PackagePath>
+    </AppxPackagedFile>
     <AppxPackagedFile Include="C:\Users\TI-MTY-337\Downloads\HealthandLife-App\wwwroot\index.html">
       <PackagePath>wwwroot\index.html</PackagePath>
     </AppxPackagedFile>
@@ -235,6 +259,9 @@
     <AppxPackagedFile Include="C:\Users\TI-MTY-337\.nuget\packages\microsoft.windows.sdk.net.ref\10.0.19041.57\lib\net8.0\WinRT.Runtime.dll">
       <PackagePath>WinRT.Runtime.dll</PackagePath>
     </AppxPackagedFile>
+    <AppxPackagedFile Include="C:\Users\TI-MTY-337\.nuget\packages\fluentvalidation\12.1.1\lib\net8.0\FluentValidation.dll">
+      <PackagePath>FluentValidation.dll</PackagePath>
+    </AppxPackagedFile>
     <AppxPackagedFile Include="C:\Users\TI-MTY-337\.nuget\packages\microsoft.aspnetcore.authorization\8.0.12\lib\net8.0\Microsoft.AspNetCore.Authorization.dll">
       <PackagePath>Microsoft.AspNetCore.Authorization.dll</PackagePath>
     </AppxPackagedFile>
@@ -277,6 +304,12 @@
     <AppxPackagedFile Include="C:\Users\TI-MTY-337\.nuget\packages\microsoft.extensions.dependencyinjection.abstractions\8.0.2\lib\net8.0\Microsoft.Extensions.DependencyInjection.Abstractions.dll">
       <PackagePath>Microsoft.Extensions.DependencyInjection.Abstractions.dll</PackagePath>
     </AppxPackagedFile>
+    <AppxPackagedFile Include="C:\Users\TI-MTY-337\.nuget\packages\microsoft.extensions.diagnostics\8.0.1\lib\net8.0\Microsoft.Extensions.Diagnostics.dll">
+      <PackagePath>Microsoft.Extensions.Diagnostics.dll</PackagePath>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="C:\Users\TI-MTY-337\.nuget\packages\microsoft.extensions.diagnostics.abstractions\8.0.1\lib\net8.0\Microsoft.Extensions.Diagnostics.Abstractions.dll">
+      <PackagePath>Microsoft.Extensions.Diagnostics.Abstractions.dll</PackagePath>
+    </AppxPackagedFile>
     <AppxPackagedFile Include="C:\Users\TI-MTY-337\.nuget\packages\microsoft.extensions.fileproviders.abstractions\8.0.0\lib\net8.0\Microsoft.Extensions.FileProviders.Abstractions.dll">
       <PackagePath>Microsoft.Extensions.FileProviders.Abstractions.dll</PackagePath>
     </AppxPackagedFile>
@@ -291,6 +324,9 @@
     </AppxPackagedFile>
     <AppxPackagedFile Include="C:\Users\TI-MTY-337\.nuget\packages\microsoft.extensions.filesystemglobbing\8.0.0\lib\net8.0\Microsoft.Extensions.FileSystemGlobbing.dll">
       <PackagePath>Microsoft.Extensions.FileSystemGlobbing.dll</PackagePath>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="C:\Users\TI-MTY-337\.nuget\packages\microsoft.extensions.http\8.0.1\lib\net8.0\Microsoft.Extensions.Http.dll">
+      <PackagePath>Microsoft.Extensions.Http.dll</PackagePath>
     </AppxPackagedFile>
     <AppxPackagedFile Include="C:\Users\TI-MTY-337\.nuget\packages\microsoft.extensions.localization\8.0.12\lib\net8.0\Microsoft.Extensions.Localization.dll">
       <PackagePath>Microsoft.Extensions.Localization.dll</PackagePath>
@@ -309,6 +345,9 @@
     </AppxPackagedFile>
     <AppxPackagedFile Include="C:\Users\TI-MTY-337\.nuget\packages\microsoft.extensions.options\8.0.2\lib\net8.0\Microsoft.Extensions.Options.dll">
       <PackagePath>Microsoft.Extensions.Options.dll</PackagePath>
+    </AppxPackagedFile>
+    <AppxPackagedFile Include="C:\Users\TI-MTY-337\.nuget\packages\microsoft.extensions.options.configurationextensions\8.0.0\lib\net8.0\Microsoft.Extensions.Options.ConfigurationExtensions.dll">
+      <PackagePath>Microsoft.Extensions.Options.ConfigurationExtensions.dll</PackagePath>
     </AppxPackagedFile>
     <AppxPackagedFile Include="C:\Users\TI-MTY-337\.nuget\packages\microsoft.extensions.primitives\8.0.0\lib\net8.0\Microsoft.Extensions.Primitives.dll">
       <PackagePath>Microsoft.Extensions.Primitives.dll</PackagePath>
@@ -542,13 +581,10 @@
       <PackagePath>wwwroot\HealthandLife-App.styles.css</PackagePath>
     </AppxPackagedFile>
     <AppxPackagedFile Include="C:\Users\TI-MTY-337\Downloads\HealthandLife-App\obj\Debug\net8.0-windows10.0.19041.0\win10-x64\scopedcss\projectbundle\HealthandLife-App.bundle.scp.css">
-      <PackagePath>wwwroot\HealthandLife-App.bnz5ew6pcy.bundle.scp.css</PackagePath>
+      <PackagePath>wwwroot\HealthandLife-App.17cl5pcyvr.bundle.scp.css</PackagePath>
     </AppxPackagedFile>
     <AppxPackagedFile Include="C:\Users\TI-MTY-337\Downloads\HealthandLife-App\Components\Layout\MainLayout.razor.css">
       <PackagePath>Components\Layout\MainLayout.razor.css</PackagePath>
-    </AppxPackagedFile>
-    <AppxPackagedFile Include="C:\Users\TI-MTY-337\Downloads\HealthandLife-App\Components\Layout\NavMenu.razor.css">
-      <PackagePath>Components\Layout\NavMenu.razor.css</PackagePath>
     </AppxPackagedFile>
   </ItemGroup>
   <ItemGroup>

@@ -1,0 +1,47 @@
+﻿@page "/foodDetails/{Barcode}" //Enrutamiento Dinamico
+@using MudBlazor
+@inject Services.FoodService FoodService
+@inject Data.DataService DataService
+@inject Services.AuthService AuthService
+@inject ISnackbar Snackbar
+@inject NavigationManager NM
+
+<MudContainer MaxWidth="MaxWidth.ExtraLarge" Class="w-100">
+    <MudButton StartIcon="@Icons.Material.Filled.ArrowBack" Color="Color.Primary" OnClick='() => NM.NavigateTo("/foodsSearch")'' Class="mb-3">
+        Volver
+    </MudButton>    
+
+    @if (Product == null)
+    {
+        <MudProgressCircular Color="Color.Primary" Indeterminate="true" />
+    } else
+    {
+        <MudPaper Class="pa-6 main-card" Elevation="0">
+            <MudText Typo="Typo.h5" Class="mb-2" Color="Color.Primary" Style="font-weight: 700;">@Product.ProductName</MudText>
+            
+            <MudDivider Class="mb-4" />
+
+            <MudNumericField @bind-Value="Grams" Label="Editar Cantidad (g/ml)" Min="1" Variant="Variant.Outlined" Class="mb-4" />
+
+            <MudText Typo="Typo.h6" Class="mb-2">Cantidad Seleccionada (@Grams g):</MudText>
+            <MudList T="double">
+                <MudListItem Icon="@Icons.Material.Filled.LocalFireDepartment" IconColor="Color.Warning">
+                    Calorías Totales: @(CalculatedKcal.ToString("N1")) kcal
+                </MudListItem>
+                <MudListItem Icon="@Icons.Material.Filled.FitnessCenter" IconColor="Color.Info">
+                    Proteínas: @(CalculatedProts.ToString("N1")) g
+                </MudListItem>
+                <MudListItem Icon="@Icons.Material.Filled.BakeryDining" IconColor="Color.Warning">
+                    Carbohidratos: @(CalculatedCarbs.ToString("N1")) g
+                </MudListItem>
+                <MudListItem Icon="@Icons.Material.Filled.WaterDrop" IconColor="Color.Error">
+                    Grasas: @(CalculatedFats.ToString("N1")) g
+                </MudListItem>
+            </MudList>
+
+            <MudButton Variant="Variant.Filled" Color="Color.Success" FullWidth="true" Class="mt-4 rounded-pill" OnClick="SaveToDiet" Size="Size.Large">
+                + Añadir a mi Día
+            </MudButton>
+        </MudPaper>
+    }
+</MudContainer>

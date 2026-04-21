@@ -1,0 +1,52 @@
+﻿@page "/foodsSearch"
+@using MudBlazor
+@using Services
+@using Models
+@inject FoodService FoodService
+@inject NavigationManager NM
+
+<MudContainer MaxWidth="MaxWidth.ExtraLarge" Class="w-100">
+    <MudText Typo="Typo.h5" Class="mb-4 font-weight-bold" Color="Color.Primary">Catálogo Personal</MudText>
+
+    <MudGrid Class="mb-4">
+        <MudItem xs="10">
+            <MudTextField @bind-Value="SearchQuery" Label="Ej. Scoup de Proteina" Variant="Variant.Outlined" Adornment="Adornment.End" AdornmentIcon="@Icons.Material.Filled.Search" OnAdornmentClick="SearchAction" />
+        </MudItem>
+
+        <MudItem xs="2" Class="d-flex align-content-center justify-content-center">
+            <MudIconButton Icon="@Icons.Material.Filled.QrCodeScanner" Color="Color.Secondary" Size="Size.Large" OnClick="ToggleScanner" />
+        </MudItem>
+    </MudGrid>
+
+    @if (IsScannerActive)
+    {
+        <MudAlert Severity="Severity.Info" Class="mb-4 text-left">
+            <strong>Modo Scanner</strong> : Instale el plugin <i>ZXing.Blazor</i> o en Maui Nativo 
+            <strong>Modo ZXing.Net.Maui</strong> para encender la cámara y vincular la salida sobre el ´SearchQuery´.
+        </MudAlert>
+    }
+
+    @if (IsLoading)
+    {
+        <MudProgressCircular Color="Color.Primary" Indeterminate="true" Class="mx-auto" />
+    }
+
+    @if (Results != null)
+    {
+        <MudList Clickable="true" T="FoodProduct">
+            @foreach(var item in Results) {
+                <MudListItem OnClick="() => GoToDetails(item.Code ?? SearchQuery)">
+                    <MudCard Class="main-card mb-2" Elevation="0">
+                        <MudCardContent>
+                            <MudText Typo="Typo.subtitle1" Style="font-weight: 600;">@(item.ProductName ?? "Genérico")</MudText>
+                            <MudText Typo="Typo.body2">Kcal: @item.Nutrients?.EnergyKcal / 100g</MudText>
+                            <MudText Typo="Typo.body2" Color="Color.Primary">Protes: @item.Nutrients?.Proteins g</MudText>
+                            <MudText Typo="Typo.body2" Color="Color.Warning">Carbos: : @item.Nutrients?.Carbohidrates g</MudText>
+                            <MudText Typo="Typo.body2" Color="Color.Error">Grasa: @item.Nutrients?.Fat g</MudText>
+                        </MudCardContent>
+                    </MudCard>
+                </MudListItem>
+            }
+        </MudList>
+    }
+</MudContainer>

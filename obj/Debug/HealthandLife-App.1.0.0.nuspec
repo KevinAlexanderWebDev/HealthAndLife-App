@@ -1,0 +1,82 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2012/06/nuspec.xsd">
+  <metadata>
+    <id>HealthandLife-App</id>
+    <version>1.0.0</version>
+    <authors>HealthandLife-App</authors>
+    <description>Package Description</description>
+    <repository type="git" commit="cddbe2399db8b676adfeb264ee53453f59aa14bc" />
+    <dependencies>
+      <group targetFramework="net8.0-android34.0">
+        <dependency id="FluentValidation" version="12.1.1" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.AspNetCore.Components.WebView.Maui" version="8.0.100" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.Extensions.Http" version="8.0.1" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.Extensions.Logging.Debug" version="8.0.1" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.Maui.Controls" version="8.0.100" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.Maui.Controls.Compatibility" version="8.0.100" exclude="Build,Analyzers" />
+        <dependency id="MudBlazor" version="9.2.0" exclude="Build,Analyzers" />
+        <dependency id="sqlite-net-pcl" version="1.9.172" exclude="Build,Analyzers" />
+      </group>
+      <group targetFramework="net8.0-ios18.0">
+        <dependency id="FluentValidation" version="12.1.1" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.AspNetCore.Components.WebView.Maui" version="8.0.100" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.Extensions.Http" version="8.0.1" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.Extensions.Logging.Debug" version="8.0.1" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.Maui.Controls" version="8.0.100" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.Maui.Controls.Compatibility" version="8.0.100" exclude="Build,Analyzers" />
+        <dependency id="MudBlazor" version="9.2.0" exclude="Build,Analyzers" />
+        <dependency id="sqlite-net-pcl" version="1.9.172" exclude="Build,Analyzers" />
+      </group>
+      <group targetFramework="net8.0-maccatalyst18.0">
+        <dependency id="FluentValidation" version="12.1.1" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.AspNetCore.Components.WebView.Maui" version="8.0.100" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.Extensions.Http" version="8.0.1" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.Extensions.Logging.Debug" version="8.0.1" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.Maui.Controls" version="8.0.100" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.Maui.Controls.Compatibility" version="8.0.100" exclude="Build,Analyzers" />
+        <dependency id="MudBlazor" version="9.2.0" exclude="Build,Analyzers" />
+        <dependency id="sqlite-net-pcl" version="1.9.172" exclude="Build,Analyzers" />
+      </group>
+      <group targetFramework="net8.0-windows10.0.19041">
+        <dependency id="FluentValidation" version="12.1.1" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.AspNetCore.Components.WebView.Maui" version="8.0.100" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.Extensions.Http" version="8.0.1" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.Extensions.Logging.Debug" version="8.0.1" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.Maui.Controls" version="8.0.100" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.Maui.Controls.Compatibility" version="8.0.100" exclude="Build,Analyzers" />
+        <dependency id="MudBlazor" version="9.2.0" exclude="Build,Analyzers" />
+        <dependency id="sqlite-net-pcl" version="1.9.172" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+  <files>
+    <file src="C:\Users\TI-MTY-337\Downloads\HealthandLife-App\bin\Debug\net8.0-android\HealthandLife-App.runtimeconfig.json" target="lib\net8.0-android34.0\HealthandLife-App.runtimeconfig.json" />
+    <file src="C:\Users\TI-MTY-337\Downloads\HealthandLife-App\bin\Debug\net8.0-android\HealthandLife-App.dll" target="lib\net8.0-android34.0\HealthandLife-App.dll" />
+    <file src="C:\Users\TI-MTY-337\Downloads\HealthandLife-App\bin\Debug\net8.0-android\HealthandLife-App.xml" target="lib\net8.0-android34.0\HealthandLife-App.xml" />
+    <file src="C:\Users\TI-MTY-337\Downloads\HealthandLife-App\bin\Debug\net8.0-ios\iossimulator-x64\HealthandLife-App.runtimeconfig.json" target="lib\net8.0-ios18.0\HealthandLife-App.runtimeconfig.json" />
+    <file src="C:\Users\TI-MTY-337\Downloads\HealthandLife-App\bin\Debug\net8.0-ios\iossimulator-x64\HealthandLife-App.dll" target="lib\net8.0-ios18.0\HealthandLife-App.dll" />
+    <file src="C:\Users\TI-MTY-337\Downloads\HealthandLife-App\bin\Debug\net8.0-maccatalyst\maccatalyst-x64\HealthandLife-App.runtimeconfig.json" target="lib\net8.0-maccatalyst18.0\HealthandLife-App.runtimeconfig.json" />
+    <file src="C:\Users\TI-MTY-337\Downloads\HealthandLife-App\bin\Debug\net8.0-maccatalyst\maccatalyst-x64\HealthandLife-App.dll" target="lib\net8.0-maccatalyst18.0\HealthandLife-App.dll" />
+    <file src="C:\Users\TI-MTY-337\Downloads\HealthandLife-App\bin\Debug\net8.0-windows10.0.19041.0\win10-x64\HealthandLife-App.runtimeconfig.json" target="lib\net8.0-windows10.0.19041\HealthandLife-App.runtimeconfig.json" />
+    <file src="C:\Users\TI-MTY-337\Downloads\HealthandLife-App\bin\Debug\net8.0-windows10.0.19041.0\win10-x64\HealthandLife-App.dll" target="lib\net8.0-windows10.0.19041\HealthandLife-App.dll" />
+    <file src="C:\Users\TI-MTY-337\Downloads\HealthandLife-App\bin\Debug\net8.0-windows10.0.19041.0\win10-x64\resources.pri" target="lib\net8.0-windows10.0.19041\resources.pri" />
+    <file src="C:\Users\TI-MTY-337\Downloads\HealthandLife-App\obj\Debug\net8.0-android\scopedcss\bundle\HealthandLife-App.styles.css" target="staticwebassets\HealthandLife-App.styles.css" />
+    <file src="C:\Users\TI-MTY-337\Downloads\HealthandLife-App\wwwroot\css\app.css" target="staticwebassets\css\app.css" />
+    <file src="C:\Users\TI-MTY-337\Downloads\HealthandLife-App\wwwroot\css\bootstrap\bootstrap.min.css" target="staticwebassets\css\bootstrap\bootstrap.min.css" />
+    <file src="C:\Users\TI-MTY-337\Downloads\HealthandLife-App\wwwroot\css\bootstrap\bootstrap.min.css.map" target="staticwebassets\css\bootstrap\bootstrap.min.css.map" />
+    <file src="C:\Users\TI-MTY-337\Downloads\HealthandLife-App\wwwroot\favicon.png" target="staticwebassets\favicon.png" />
+    <file src="C:\Users\TI-MTY-337\Downloads\HealthandLife-App\wwwroot\images\calculadora_de_calorias.png" target="staticwebassets\images\calculadora_de_calorias.png" />
+    <file src="C:\Users\TI-MTY-337\Downloads\HealthandLife-App\wwwroot\images\hogar.png" target="staticwebassets\images\hogar.png" />
+    <file src="C:\Users\TI-MTY-337\Downloads\HealthandLife-App\wwwroot\images\informacion.png" target="staticwebassets\images\informacion.png" />
+    <file src="C:\Users\TI-MTY-337\Downloads\HealthandLife-App\wwwroot\images\metricas_de_rendimiento.png" target="staticwebassets\images\metricas_de_rendimiento.png" />
+    <file src="C:\Users\TI-MTY-337\Downloads\HealthandLife-App\wwwroot\images\registro_calorias.png" target="staticwebassets\images\registro_calorias.png" />
+    <file src="C:\Users\TI-MTY-337\Downloads\HealthandLife-App\wwwroot\images\seguro.png" target="staticwebassets\images\seguro.png" />
+    <file src="C:\Users\TI-MTY-337\Downloads\HealthandLife-App\wwwroot\images\usuario.png" target="staticwebassets\images\usuario.png" />
+    <file src="C:\Users\TI-MTY-337\Downloads\HealthandLife-App\wwwroot\index.html" target="staticwebassets\index.html" />
+    <file src="C:\Users\TI-MTY-337\Downloads\HealthandLife-App\obj\Debug\net8.0-android\staticwebassets\msbuild.HealthandLife-App.Microsoft.AspNetCore.StaticWebAssetEndpoints.props" target="build\Microsoft.AspNetCore.StaticWebAssetEndpoints.props" />
+    <file src="C:\Users\TI-MTY-337\Downloads\HealthandLife-App\obj\Debug\net8.0-android\staticwebassets\msbuild.HealthandLife-App.Microsoft.AspNetCore.StaticWebAssets.props" target="build\Microsoft.AspNetCore.StaticWebAssets.props" />
+    <file src="C:\Users\TI-MTY-337\Downloads\HealthandLife-App\obj\Debug\net8.0-android\staticwebassets\msbuild.build.HealthandLife-App.props" target="build\HealthandLife-App.props" />
+    <file src="C:\Users\TI-MTY-337\Downloads\HealthandLife-App\obj\Debug\net8.0-android\staticwebassets\msbuild.buildMultiTargeting.HealthandLife-App.props" target="buildMultiTargeting\HealthandLife-App.props" />
+    <file src="C:\Users\TI-MTY-337\Downloads\HealthandLife-App\obj\Debug\net8.0-android\staticwebassets\msbuild.buildTransitive.HealthandLife-App.props" target="buildTransitive\HealthandLife-App.props" />
+  </files>
+</package>

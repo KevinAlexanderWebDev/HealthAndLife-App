@@ -101,7 +101,6 @@ C:\Users\TI-MTY-337\Downloads\HealthandLife-App\obj\Debug\net8.0-windows10.0.190
 C:\Users\TI-MTY-337\Downloads\HealthandLife-App\obj\Debug\net8.0-windows10.0.19041.0\win10-x64\rjsmrazor.dswa.cache.json
 C:\Users\TI-MTY-337\Downloads\HealthandLife-App\obj\Debug\net8.0-windows10.0.19041.0\win10-x64\rjsmcshtml.dswa.cache.json
 C:\Users\TI-MTY-337\Downloads\HealthandLife-App\obj\Debug\net8.0-windows10.0.19041.0\win10-x64\scopedcss\Components\Layout\MainLayout.razor.rz.scp.css
-C:\Users\TI-MTY-337\Downloads\HealthandLife-App\obj\Debug\net8.0-windows10.0.19041.0\win10-x64\scopedcss\Components\Layout\NavMenu.razor.rz.scp.css
 C:\Users\TI-MTY-337\Downloads\HealthandLife-App\obj\Debug\net8.0-windows10.0.19041.0\win10-x64\scopedcss\bundle\HealthandLife-App.styles.css
 C:\Users\TI-MTY-337\Downloads\HealthandLife-App\obj\Debug\net8.0-windows10.0.19041.0\win10-x64\scopedcss\projectbundle\HealthandLife-App.bundle.scp.css
 C:\Users\TI-MTY-337\Downloads\HealthandLife-App\obj\Debug\net8.0-windows10.0.19041.0\win10-x64\staticwebassets.build.json
@@ -114,7 +113,6 @@ C:\Users\TI-MTY-337\Downloads\HealthandLife-App\obj\Debug\net8.0-windows10.0.190
 C:\Users\TI-MTY-337\Downloads\HealthandLife-App\obj\Debug\net8.0-windows10.0.19041.0\win10-x64\staticwebassets\msbuild.buildMultiTargeting.HealthandLife-App.props
 C:\Users\TI-MTY-337\Downloads\HealthandLife-App\obj\Debug\net8.0-windows10.0.19041.0\win10-x64\staticwebassets\msbuild.buildTransitive.HealthandLife-App.props
 C:\Users\TI-MTY-337\Downloads\HealthandLife-App\obj\Debug\net8.0-windows10.0.19041.0\win10-x64\staticwebassets.pack.json
-C:\Users\TI-MTY-337\Downloads\HealthandLife-App\obj\Debug\net8.0-windows10.0.19041.0\win10-x64\staticwebassets.upToDateCheck.txt
 C:\Users\TI-MTY-337\Downloads\HealthandLife-App\obj\Debug\net8.0-windows10.0.19041.0\win10-x64\staticwebassets.publish.json
 C:\Users\TI-MTY-337\Downloads\HealthandLife-App\obj\Debug\net8.0-windows10.0.19041.0\win10-x64\staticwebassets.publish.endpoints.json
 C:\Users\TI-MTY-337\Downloads\HealthandLife-App\obj\Debug\net8.0-windows10.0.19041.0\win10-x64\mauiimage.inputs
@@ -223,3 +221,9 @@ C:\Users\TI-MTY-337\Downloads\HealthandLife-App\bin\Debug\net8.0-windows10.0.190
 C:\Users\TI-MTY-337\Downloads\HealthandLife-App\bin\Debug\net8.0-windows10.0.19041.0\win10-x64\SQLitePCLRaw.core.dll
 C:\Users\TI-MTY-337\Downloads\HealthandLife-App\bin\Debug\net8.0-windows10.0.19041.0\win10-x64\SQLitePCLRaw.provider.e_sqlite3.dll
 C:\Users\TI-MTY-337\Downloads\HealthandLife-App\bin\Debug\net8.0-windows10.0.19041.0\win10-x64\e_sqlite3.dll
+C:\Users\TI-MTY-337\Downloads\HealthandLife-App\bin\Debug\net8.0-windows10.0.19041.0\win10-x64\FluentValidation.dll
+C:\Users\TI-MTY-337\Downloads\HealthandLife-App\bin\Debug\net8.0-windows10.0.19041.0\win10-x64\Microsoft.Extensions.Diagnostics.dll
+C:\Users\TI-MTY-337\Downloads\HealthandLife-App\bin\Debug\net8.0-windows10.0.19041.0\win10-x64\Microsoft.Extensions.Diagnostics.Abstractions.dll
+C:\Users\TI-MTY-337\Downloads\HealthandLife-App\bin\Debug\net8.0-windows10.0.19041.0\win10-x64\Microsoft.Extensions.Http.dll
+C:\Users\TI-MTY-337\Downloads\HealthandLife-App\bin\Debug\net8.0-windows10.0.19041.0\win10-x64\Microsoft.Extensions.Options.ConfigurationExtensions.dll
+C:\Users\TI-MTY-337\Downloads\HealthandLife-App\obj\Debug\net8.0-windows10.0.19041.0\win10-x64\staticwebassets.upToDateCheck.txt

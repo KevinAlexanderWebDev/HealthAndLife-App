@@ -1,8 +1,7 @@
-ï»¿@page "/history"
+@page "/history"
 @using HealthandLife_App.Models;
 @using HealthandLife_App.Services;
 @using MudBlazor;
-@inject Data.DataService DataService;
 
 <MudContainer MaxWidth="MaxWidth.Small" Class="mt-8">
     <MudText Typo="Typo.h5" Class="mb-4" Style="color: var(--primary-color)">Historial de Monitoreo</MudText>
@@ -10,30 +9,32 @@
     @if (logs == null)
     {
         <MudProgressCircular Color="Color.Primary" Indeterminate="true" />
+    } else if (!logs.Any())
+    {
+        <MudText Typo="Typo.body1">Ups..., parece que aún no tienes registros guardados.</MudText>    
     } else
     {
-        @foreach (var log in logs)
-        {
-            <div class="main-card mb-3" >
-                <MudStack Row="true" Justify="Justify.SpaceBetween">
-                    <div>
-                        <MudText Typo="Typo.caption">@log.Date.ToShortDateString()</MudText>
-                        <MudText Typo="Typo.h6">@log.Weight kg</MudText>
-                    </div>
+        <MudTimeline>
+            @foreach (var log in logs) {
+                <MudTimelineItem Color="Color.Primary" Variant="Variant.Filled">
+                    <MudCard Elevation="2" Class="pa-3" Style="width: 100%;">
+                        <MudStack Row="true" Justify="Justify.SpaceBetween">
+                            <div>
+                                <MudText Typo="Typo.h6">@log.Date.ToShortDateString()</MudText>
+                                <MudText Typo="Typo.body2">Peso: @log.Weight kg | Grasa: @log.FatPercentage.ToString("N1")%</MudText>
+                                <MudText Typo="Typo.caption" Color="Color.Info">Vasos de Agua: @log.WaterGlasses | Animo: @log.EmotionState</MudText>
+                            </div>
 
-                    <MudChip T="String" Color="Color.Secondary" Size="Size.Small">@log.BMR.ToString("N0") kcal</MudChip>
-                </MudStack>
-            </div>
-        }
+                            <MudStack Justify="Justify.Center">
+                                <MudChip T="String" Color="Color.Secondary" Size="Size.Small">@log.BMR.ToString("N0")</MudChip>
+                                <MudChip T="String" Color="Color.Secondary" Size="Size.Small">@log.Goal</MudChip>
+                            </MudStack>
+                        </MudStack>
+                    </MudCard>
+                </MudTimelineItem>
+            }
+        </MudTimeline>
     }
 </MudContainer>
 
 
-@code {
-    private List<UserLog> logs;
-
-    protected override async Task OnInitializedAsync() 
-    {
-        // logs = await DataService.GetLogsAsync();
-    }
-}

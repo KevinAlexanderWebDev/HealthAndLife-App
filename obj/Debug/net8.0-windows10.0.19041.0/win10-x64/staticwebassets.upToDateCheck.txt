@@ -2,7 +2,9 @@ wwwroot\css\app.css
 wwwroot\css\bootstrap\bootstrap.min.css
 wwwroot\css\bootstrap\bootstrap.min.css.map
 wwwroot\favicon.png
+wwwroot\images\ajustamiento.png
 wwwroot\images\calculadora_de_calorias.png
+wwwroot\images\hogar.png
 wwwroot\images\informacion.png
 wwwroot\images\metricas_de_rendimiento.png
 wwwroot\images\registro_calorias.png

@@ -12,12 +12,12 @@
       <RelatedAsset></RelatedAsset>
       <AssetTraitName></AssetTraitName>
       <AssetTraitValue></AssetTraitValue>
-      <Fingerprint>jr3z1ipw7s</Fingerprint>
-      <Integrity>MUm2qoBylLb9Jpj2ehDYPBE4gbj+bcXUv0eWeU+G/FM=</Integrity>
+      <Fingerprint>jg0yvo7iev</Fingerprint>
+      <Integrity>LfpJLPfSoPCWjueN9KQ7w6B8Dknawu4nWPyEIOTbl2Q=</Integrity>
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
-      <FileLength>5668</FileLength>
-      <LastWriteTime>Tue, 07 Apr 2026 21:01:48 GMT</LastWriteTime>
+      <FileLength>5587</FileLength>
+      <LastWriteTime>Mon, 20 Apr 2026 23:22:29 GMT</LastWriteTime>
       <OriginalItemSpec>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\css\app.css'))</OriginalItemSpec>
     </StaticWebAsset>
     <StaticWebAsset Include="$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\css\bootstrap\bootstrap.min.css'))">
@@ -92,13 +92,33 @@
       <RelatedAsset></RelatedAsset>
       <AssetTraitName>ScopedCss</AssetTraitName>
       <AssetTraitValue>ApplicationBundle</AssetTraitValue>
-      <Fingerprint>bnz5ew6pcy</Fingerprint>
-      <Integrity>Sc7dlpjmlsaSZ6IfJg5PSgWPZnEAp/eRvo5jj4ycVo8=</Integrity>
+      <Fingerprint>17cl5pcyvr</Fingerprint>
+      <Integrity>A2bStX0P0pKyYaZF67n0U7bILbbY/vI5+gP3ewWQj+U=</Integrity>
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
-      <FileLength>5481</FileLength>
-      <LastWriteTime>Mon, 30 Mar 2026 20:22:21 GMT</LastWriteTime>
+      <FileLength>1796</FileLength>
+      <LastWriteTime>Tue, 21 Apr 2026 18:02:27 GMT</LastWriteTime>
       <OriginalItemSpec>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\HealthandLife-App.styles.css'))</OriginalItemSpec>
+    </StaticWebAsset>
+    <StaticWebAsset Include="$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\images\ajustamiento.png'))">
+      <SourceType>Package</SourceType>
+      <SourceId>HealthandLife-App</SourceId>
+      <ContentRoot>$(MSBuildThisFileDirectory)..\staticwebassets\</ContentRoot>
+      <BasePath>/</BasePath>
+      <RelativePath>images/ajustamiento.png</RelativePath>
+      <AssetKind>All</AssetKind>
+      <AssetMode>All</AssetMode>
+      <AssetRole>Primary</AssetRole>
+      <RelatedAsset></RelatedAsset>
+      <AssetTraitName></AssetTraitName>
+      <AssetTraitValue></AssetTraitValue>
+      <Fingerprint>070qkersil</Fingerprint>
+      <Integrity>hEBc+gV6j2fvbztaU07zugV07HpqB7JmUD9ND/KYyy4=</Integrity>
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      <FileLength>9983</FileLength>
+      <LastWriteTime>Mon, 20 Apr 2026 22:44:34 GMT</LastWriteTime>
+      <OriginalItemSpec>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\images\ajustamiento.png'))</OriginalItemSpec>
     </StaticWebAsset>
     <StaticWebAsset Include="$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\images\calculadora_de_calorias.png'))">
       <SourceType>Package</SourceType>
@@ -119,6 +139,26 @@
       <FileLength>14534</FileLength>
       <LastWriteTime>Tue, 07 Apr 2026 21:08:10 GMT</LastWriteTime>
       <OriginalItemSpec>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\images\calculadora_de_calorias.png'))</OriginalItemSpec>
+    </StaticWebAsset>
+    <StaticWebAsset Include="$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\images\hogar.png'))">
+      <SourceType>Package</SourceType>
+      <SourceId>HealthandLife-App</SourceId>
+      <ContentRoot>$(MSBuildThisFileDirectory)..\staticwebassets\</ContentRoot>
+      <BasePath>/</BasePath>
+      <RelativePath>images/hogar.png</RelativePath>
+      <AssetKind>All</AssetKind>
+      <AssetMode>All</AssetMode>
+      <AssetRole>Primary</AssetRole>
+      <RelatedAsset></RelatedAsset>
+      <AssetTraitName></AssetTraitName>
+      <AssetTraitValue></AssetTraitValue>
+      <Fingerprint>u0wuwupxke</Fingerprint>
+      <Integrity>YtqrwlArLgTsGxEo1fWzS5TT/wIEPzBUlKlszvmgFiE=</Integrity>
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      <FileLength>10995</FileLength>
+      <LastWriteTime>Thu, 09 Apr 2026 21:58:13 GMT</LastWriteTime>
+      <OriginalItemSpec>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\images\hogar.png'))</OriginalItemSpec>
     </StaticWebAsset>
     <StaticWebAsset Include="$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\images\informacion.png'))">
       <SourceType>Package</SourceType>
@@ -192,12 +232,12 @@
       <RelatedAsset></RelatedAsset>
       <AssetTraitName></AssetTraitName>
       <AssetTraitValue></AssetTraitValue>
-      <Fingerprint>pyfwzfmyg3</Fingerprint>
-      <Integrity>L2iMbQNxA9n4rexSeOw2GtFDMkpGrybKUV1JIbSHBbw=</Integrity>
+      <Fingerprint>l5mkfaqvka</Fingerprint>
+      <Integrity>1xu59fXwrb3GhasVS4vfupZ7oVF3qPh+4gB3mGTLTqY=</Integrity>
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
-      <FileLength>13010</FileLength>
-      <LastWriteTime>Tue, 07 Apr 2026 21:57:01 GMT</LastWriteTime>
+      <FileLength>19332</FileLength>
+      <LastWriteTime>Wed, 08 Apr 2026 18:57:24 GMT</LastWriteTime>
       <OriginalItemSpec>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\images\seguro.png'))</OriginalItemSpec>
     </StaticWebAsset>
     <StaticWebAsset Include="$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\images\usuario.png'))">

@@ -142,7 +142,5 @@ namespace HealthandLife_App.Services {
                                   $"Masa Libre de Grasa: {massFreeKg}");
             return (fatKg, massFreeKg);
         }
-
-
     }
 }

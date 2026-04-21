@@ -1,20 +1,17 @@
 ﻿:root {
-    --primary-color: #007acc;
-    --secondary-color: #0d6afd;
-    --alert-color: #ea022a;
+    --primary-color: #0AD180;
+    --secondary-color: #4C3AF7;
     --bg-main: #ffffff;
-    --bg-surface: #f5f7fa;
-    --text-dark: #2d2d2d;
-    --glass-shadow: 0 8px 32px 0 rgba(31, 135, 0.15);
+    --bg-surface: #F5F7FA;
+    --glass-shadow: 0 12px 36px -4px rgba(10, 20, 50, 0.08);
 }
 
 .main-card {
     background: var(--bg-main);
-    border-radius: 15px;
+    border-radius: 20px;
     box-shadow: var(--glass-shadow);
     padding: 20px;
-    border: 1px solid rgba(255, 255, 0.18);
-
+    border: none;
 }
 
 html, body {
@@ -27,7 +24,7 @@ a, .btn-link {
 
 .btn-primary {
     color: #fff;
-    background-color: #1b6ec2;
+    background-color: var(--primary-achto);
     border-color: #1861ac;
 }
 
@@ -103,3 +100,58 @@ h1:focus {
         padding-left: env(safe-area-inset-left);
     }
 }
+
+/* Contenedor Principal de la Barra */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 65px; /* Altura estándar de tab bar */
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px); /* Efecto cristalino moderno */
+    display: flex;
+    flex-direction: row; /* La barra alinea los botones en fila */
+    justify-content: space-around;
+    align-items: center;
+    border-top: 1px solid rgba(0,0,0,0.05);
+    box-shadow: 0 -2px 20px rgba(0,0,0,0.05);
+    z-index: 2000;
+    padding-bottom: env(safe-area-inset-bottom); /* Soporte para iPhone Notch inferior */
+}
+
+    /* El botón individual (Icono + Texto) */
+    .bottom-nav .nav-link {
+        display: flex !important;
+        flex-direction: column !important; /* Fuerza el icono arriba del texto */
+        align-items: center !important;
+        justify-content: center !important;
+        flex: 1;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        padding: 5px 0 !important;
+        background: none !important; /* Quita fondos de bootstrap */
+        border: none !important;
+    }
+
+        /* Ajuste del Icono */
+        .bottom-nav .nav-link i,
+        .bottom-nav .nav-link .bi {
+            font-size: 1.5rem !important; /* Tamaño cómodo para el pulgar */
+            margin-bottom: 2px;
+            display: block;
+        }
+
+        /* Ajuste del Texto */
+        .bottom-nav .nav-link span {
+            font-size: 0.65rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Estado Activo (Color Corporativo Achto) */
+        .bottom-nav .nav-link.active {
+            color: var(--primary-achto) !important;
+            transform: translateY(-2px); /* Pequeño salto visual al estar activo */
+        }

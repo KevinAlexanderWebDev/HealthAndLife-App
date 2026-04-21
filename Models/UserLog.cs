@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using HealthandLife_App.Enums;
 using SQLite;
 
 namespace HealthandLife_App.Models {
@@ -12,7 +13,7 @@ namespace HealthandLife_App.Models {
         public int Id { get; set; }
         public int Userid { get; set; } //🗝️ Foranea...
         public DateTime Date { get; set; } = DateTime.Now;
-        
+
         /* Datos Biometricos Basicos */
         public double Weight { get; set; }
         public double Height { get; set; }
@@ -23,7 +24,12 @@ namespace HealthandLife_App.Models {
         public double MaintenanceCalories { get; set; }
         public double FatPercentage { get; set; }
 
+        public PhysicGoal Goal { get; set; } = PhysicGoal.Mantenimiento; //Default Value
+
         /* Metadatos */
-        public string Notes { get; set; }
+        public string Notes { get; set; } = string.Empty;
+
+        public int WaterGlasses { get; set; } = 0;
+        public Emotion EmotionState { get; set; } = Emotion.Neutral; //Default Value
     }
 }

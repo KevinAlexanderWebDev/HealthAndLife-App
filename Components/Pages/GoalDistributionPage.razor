@@ -1,0 +1,22 @@
+﻿@page "/goalDistribution"
+@using Models
+@using Services
+@using MudBlazor
+
+<MudContainer MaxWidth="MaxWidth.Small" Class="mt-4">
+    <MudText Typo="Typo.h5" Class="mb-4">Distribucióon de Macronutrientes</MudText>
+    
+    <MudPaper Class="pa-4 main-card">
+        <MudText Typo="Typo.subtitle1">Ajuste de Macronutrientes (Debe ser un Total del: 100%)</MudText>
+        <!-- Si das con el total == Color Verde Correcto sino Color Rojo Error -->
+        <MudText Typo="Typo.h6" Color="@(TotalPct == 100 ? Color.Success : Color.Error)">Total Actual: @TotalPct %</MudText>
+
+        <MudSlider @bind-Value="ProtPct" Max="100" Color="Color.Primary">Proteínas @ProtPct %</MudSlider>
+        <MudSlider @bind-Value="CarbPct" Max="100" Color="Color.Warning">Carbohidratos @CarbPct %</MudSlider>
+        <MudSlider @bind-Value="FatPct" Max="100" Color="Color.Primary">Grasas @FatPct %</MudSlider>
+        
+        <MudButton Variant="Variant.Filled" Color="Color.Primary" Class="mt-4" OnClick="SaveDistribution" Disabled="TotalPct != 100">
+            Guardar Cambios
+        </MudButton>
+    </MudPaper>
+</MudContainer>

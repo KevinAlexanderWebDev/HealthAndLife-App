@@ -1,11 +1,11 @@
-ï»¿@inherits LayoutComponentBase
+@inherits LayoutComponentBase
 @inject Services.AuthService AuthService
 @using MudBlazor
 
  @* Los siguientes son los motores que ayudan a C# cargar MudBlazor *@
 
 @* Required *@
-<MudThemeProvider />
+<MudThemeProvider Theme="@HealthTechTheme"/>
 <MudPopoverProvider />
 
 @* Needed for dialogs *@
@@ -19,19 +19,20 @@
 <MudRTLProvider /> *@
 
  <MudLayout> @* Envolver el contenido en un MudLayout ayuda con el scroll y overlags *@ 
-    <div class="page">
-        <div class="sidebar">
-            <NavMenu />
-        </div>
+    <div class="page" style="padding-bottom: 80px; width: 100%">
 
-        <main>
-            <article class="content px-4">
+        <main class="d-flex align-content-center justify-content-center" style="min-height: 100vh;">
+            <article class="content px-4 w-100" style="max-width: 600px;">
                 @Body
             </article>
         </main>
 
         @if (AuthService.IsAutheticated) {
             <nav class="bottom-nav">
+                <NavLink class="nav-link" href="dashboard" Match="NavLinkMatch.All">
+                    <img src="images/hogar.png" style="width: 24px;" />
+                    <span>Inicio</span>
+                </NavLink>
                 <NavLink class="nav-link" href="calculate">
                     <img src="images/calculadora_de_calorias.png" style="width: 24px;" />
                     <span class="bi bi-list-nested-nav-menu" aria-hidden="true"></span> Calculadora
@@ -44,15 +45,29 @@
                     <img src="images/metricas_de_rendimiento.png" style="width: 24px;" />
                     <span>Registro</span>
                 </NavLink>
-                <NavLink class="nav-link" href="dashboard" Match="NavLinkMatch.All">
-                    <img src="images/usuario.png" style="width: 24px;" />
-                    <span>Mi Perfil</span>
-                </NavLink>
-                <NavLink class="nav-link" href="acercade">
-                    <img src="images/informacion.png" style="width: 24px;" />
-                    <span>Info</span>
+                <NavLink class="nav-link" href="goalDistribution">
+                    <img src="images/ajustamiento.png" style="width: 24px;" />
+                    <span>Ajustes</span>
                 </NavLink>
             </nav>
         }
     </div>
  </MudLayout>
+
+@code {
+    MudTheme HealthTechTheme = new MudTheme() {
+            PaletteLight = new PaletteLight() {
+                Primary = "#0AD180",
+                Secondary = "#4C3AF7", // Púrpura Nocturno Electrificante (Tecnología/Moderno)
+                AppbarBackground = "#F5F7FA",
+                Background = "#F5F7FA",
+                Surface = "#FFFFFF",
+                TextPrimary = "#1A1A24",
+                TextSecondary = "#4a4a5e",
+                Info = "#2EB2FF",
+                Success = "#0AD180",
+                Warning = "#FFAE00",
+                Error = "#FF3355"
+            }
+        };
+}

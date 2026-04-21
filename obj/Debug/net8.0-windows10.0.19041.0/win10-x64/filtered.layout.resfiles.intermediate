@@ -2,7 +2,6 @@ wwwroot\_content\MudBlazor\MudBlazor.min.css
 wwwroot\_content\MudBlazor\MudBlazor.min.js
 wwwroot\_content\MudBlazor\MudBlazor.min.js.map
 Components\Layout\MainLayout.razor.css
-Components\Layout\NavMenu.razor.css
 OpenSans-Regular.ttf
 appicon.ico
 appiconLargeTile.scale-100.png
@@ -61,10 +60,18 @@ splashSplashScreen.scale-150.png
 splashSplashScreen.scale-200.png
 splashSplashScreen.scale-400.png
 wwwroot\HealthandLife-App.styles.css
-wwwroot\HealthandLife-App.bnz5ew6pcy.bundle.scp.css
+wwwroot\HealthandLife-App.17cl5pcyvr.bundle.scp.css
 AboutAssets.txt
 wwwroot\css\app.css
 wwwroot\css\bootstrap\bootstrap.min.css
 wwwroot\css\bootstrap\bootstrap.min.css.map
 wwwroot\favicon.png
+wwwroot\images\ajustamiento.png
+wwwroot\images\calculadora_de_calorias.png
+wwwroot\images\hogar.png
+wwwroot\images\informacion.png
+wwwroot\images\metricas_de_rendimiento.png
+wwwroot\images\registro_calorias.png
+wwwroot\images\seguro.png
+wwwroot\images\usuario.png
 wwwroot\index.html

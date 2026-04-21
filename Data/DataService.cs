@@ -1,15 +1,8 @@
+using HealthandLife_App.Enums;
 using HealthandLife_App.Models;
 using HealthandLife_App.Services;
-using Microsoft.Extensions.Logging;
 using SQLite;
-using System;
-using System.Collections.Generic;
 using System.Diagnostics;
-using System.Linq;
-using System.Runtime.CompilerServices;
-using System.Text;
-using System.Threading.Tasks;
-using static MudBlazor.CategoryTypes;
 
 namespace HealthandLife_App.Data {
     public class DataService {
@@ -27,13 +20,47 @@ namespace HealthandLife_App.Data {
                 return;
             }
 
-            // Ruta especial para app Multiplataforma
-            var dbPath = Path.Combine(FileSystem.AppDataDirectory, "HealthandLife.db3");
-
-            _db = new SQLiteAsyncConnection(dbPath);
+            // Usando Constantes centralizadas desde Constants.cs
+            _db = new SQLiteAsyncConnection(Constants.DatabasePath, Constants.Flags);
 
             await _db.CreateTableAsync<User>();
             await _db.CreateTableAsync<UserLog>();
+            await _db.CreateTableAsync<FoodLog>();
+            await EnsureUserLogSchemaAsync();
+        }
+
+        private async Task EnsureUserLogSchemaAsync() {
+            try {
+                // SQLite-net no migra columnas nuevas automaticamente al usar CreateTableAsync.
+                // En instalaciones existentes, agregamos Goal si aun no existe.
+                var userLogColumns = await _db.QueryAsync<TableInfo>("PRAGMA table_info('UserLog');");
+                var hasGoal = userLogColumns.Any(c => string.Equals(c.Name, "Goal", StringComparison.OrdinalIgnoreCase));
+
+                if (!hasGoal) {
+                    await _db.ExecuteAsync($"ALTER TABLE UserLog ADD COLUMN Goal INTEGER NOT NULL DEFAULT {(int)PhysicGoal.Mantenimiento};");
+                    _loggerService.newLog("[DB MIGRATION] - Column 'Goal' added to UserLog.");
+                }
+
+                var hasWater = userLogColumns.Any(c => string.Equals(c.Name, "WaterGlasses", StringComparison.OrdinalIgnoreCase));
+                if (!hasWater) {
+                    await _db.ExecuteAsync("ALTER TABLE UserLog ADD COLUMN WaterGlass INTEGER NOT NULL DEFAULT 0");
+                    await _db.ExecuteAsync("ALTER TABLE UserLog ADD COLUMN EmotionState INTEGER NOT NULL DEFAULT 0");
+
+                    _loggerService.newLog("[DB MIGRATION] - Columns 'Water Glasses' & 'EmotionState' addded to UserLog");
+                }
+            } catch (Exception ex) {
+                _loggerService.newLog($"[DB MIGRATION] - Error ensuring UserLog schema: {ex.Message}");
+                throw;
+            }
+        }
+
+        private sealed class TableInfo {
+            public int Cid { get; set; }
+            public string Name { get; set; } = string.Empty;
+            public string Type { get; set; } = string.Empty;
+            public int NotNull { get; set; }
+            public string DfltValue { get; set; } = string.Empty;
+            public int Pk { get; set; }
         }
 
         //Metodos de Usuarios
@@ -42,7 +69,7 @@ namespace HealthandLife_App.Data {
             return await _db.InsertAsync(user);
         }
 
-        public async Task<User> LoginUserAsync(string user, string pass) {
+        public async Task<User?> LoginUserAsync(string user, string pass) {
             await Init();
             try {
                 Debug.WriteLine("[LOGIN STATUS] - Intentando logueo...");
@@ -81,6 +108,29 @@ namespace HealthandLife_App.Data {
             Debug.WriteLine($"[DELETE LOG STATUS] - Eliminando log solicitado: {item}");
             _loggerService.newLog($"[DELETE LOG STATUS] - Eliminando log solicitado: {item}");
             return await _db.DeleteAsync(item);
+        }
+
+        public async Task<List<UserLog>> GetWeeklyLogsByGoalAsync(int userId, PhysicGoal goal) {
+            await Init();
+            var start = DateTime.Today.AddDays(-6); //(7 dias, hoy incluido)
+            var end = DateTime.Today.AddDays(1);
+
+            return await _db.Table<UserLog>().Where(
+                    x => x.Userid == userId
+                    && x.Goal == goal
+                    && x.Date >= start
+                    && x.Date < end
+                ).OrderBy(x => x.Date).ToListAsync();
+        }
+
+        public async Task<List<FoodLog>> GetDailyFoodsAsync(int userId) {
+            await Init();
+            return await _db.Table<FoodLog>().Where(x => x.UserId == userId && x.Date >= DateTime.Today).ToListAsync();
+        }
+
+        public async Task<int> SaveFoodLogAsync(FoodLog item) {
+            await Init();
+            return await _db.InsertAsync(item);
         }
     }
 }
