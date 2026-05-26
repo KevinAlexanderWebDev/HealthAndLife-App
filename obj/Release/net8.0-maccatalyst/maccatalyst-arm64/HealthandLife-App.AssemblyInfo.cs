@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("HealthandLife-App")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0+cddbe2399db8b676adfeb264ee53453f59aa14bc")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0+2164fb17dca724a7910581524736c8bdf4b717f7")]
 [assembly: System.Reflection.AssemblyProductAttribute("HealthandLife-App")]
 [assembly: System.Reflection.AssemblyTitleAttribute("HealthandLife-App")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

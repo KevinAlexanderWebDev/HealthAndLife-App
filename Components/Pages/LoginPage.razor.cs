@@ -25,7 +25,7 @@ namespace HealthandLife_App.Components.Pages
             if (user != null) {
                 AuthService.Login(user);
                 Snackbar.Add($"Hola de Nuevo {user.Name}", Severity.Success);
-                NavigationManager.NavigateTo("/calculate");
+                NavigationManager.NavigateTo("/dashboard");
             } else {
                 Snackbar.Add($"Error, el usuario {loginRequest.UserName} no existe o tu contraseña es incorrecta.", Severity.Error);
             }

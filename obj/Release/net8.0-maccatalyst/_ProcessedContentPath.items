@@ -1,4 +1,24 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
-  <ItemGroup />
+  <ItemGroup>
+    <Content Include="Resources\Raw\AboutAssets.txt" />
+    <Content Include="C:\Users\TI-MTY-337\.nuget\packages\mudblazor\9.2.0\staticwebassets\MudBlazor.min.css" />
+    <Content Include="C:\Users\TI-MTY-337\.nuget\packages\mudblazor\9.2.0\staticwebassets\MudBlazor.min.js" />
+    <Content Include="C:\Users\TI-MTY-337\.nuget\packages\mudblazor\9.2.0\staticwebassets\MudBlazor.min.js.map" />
+    <Content Include="C:\Users\TI-MTY-337\Downloads\HealthandLife-App\obj\Release\net8.0-maccatalyst\scopedcss\bundle\HealthandLife-App.styles.css" />
+    <Content Include="C:\Users\TI-MTY-337\Downloads\HealthandLife-App\obj\Release\net8.0-maccatalyst\scopedcss\projectbundle\HealthandLife-App.bundle.scp.css" />
+    <Content Include="C:\Users\TI-MTY-337\Downloads\HealthandLife-App\wwwroot\css\app.css" />
+    <Content Include="C:\Users\TI-MTY-337\Downloads\HealthandLife-App\wwwroot\css\bootstrap\bootstrap.min.css" />
+    <Content Include="C:\Users\TI-MTY-337\Downloads\HealthandLife-App\wwwroot\css\bootstrap\bootstrap.min.css.map" />
+    <Content Include="C:\Users\TI-MTY-337\Downloads\HealthandLife-App\wwwroot\favicon.png" />
+    <Content Include="C:\Users\TI-MTY-337\Downloads\HealthandLife-App\wwwroot\images\ajustamiento.png" />
+    <Content Include="C:\Users\TI-MTY-337\Downloads\HealthandLife-App\wwwroot\images\calculadora_de_calorias.png" />
+    <Content Include="C:\Users\TI-MTY-337\Downloads\HealthandLife-App\wwwroot\images\hogar.png" />
+    <Content Include="C:\Users\TI-MTY-337\Downloads\HealthandLife-App\wwwroot\images\informacion.png" />
+    <Content Include="C:\Users\TI-MTY-337\Downloads\HealthandLife-App\wwwroot\images\metricas_de_rendimiento.png" />
+    <Content Include="C:\Users\TI-MTY-337\Downloads\HealthandLife-App\wwwroot\images\registro_calorias.png" />
+    <Content Include="C:\Users\TI-MTY-337\Downloads\HealthandLife-App\wwwroot\images\seguro.png" />
+    <Content Include="C:\Users\TI-MTY-337\Downloads\HealthandLife-App\wwwroot\images\usuario.png" />
+    <Content Include="C:\Users\TI-MTY-337\Downloads\HealthandLife-App\wwwroot\index.html" />
+  </ItemGroup>
 </Project>
